@@ -1,4 +1,23 @@
-# Mini-Assembly-Complier
+# Mini Assembly Compiler
+
+A small compiler in C that translates C-style integer expressions (`x = y++ * (z - 3);`) into assembly for a toy register machine. Course project for *Introduction to Programming II*.
+
+## What I implemented
+
+The course template provided the lexer and the parser skeleton in [`main.c`](main.c). On top of it I implemented:
+
+1. **Parser for `*` `/` `%` and unary operators** — the multiplicative and unary grammar levels of the recursive-descent parser (prefix/postfix `++`/`--`, unary `+`/`-`), with the correct precedence and associativity.
+2. **Semantic check** — rejects invalid code such as assigning to a constant or `++` on a non-variable, through a single error handler.
+3. **Code generation** — walks the AST and emits `load` / `store` / arithmetic instructions, using the registers as a stack.
+
+```sh
+gcc -O2 -o compiler main.c
+./compiler < testcase/test1.in
+```
+
+---
+
+## Assignment specification
 
 ## Introduction
 
